@@ -17,6 +17,6 @@ export const publication = {
 
 /** A certificate link appears when url is filled in. */
 export const credentials = [
-  { name: "CCNA: Switching, Routing, and Wireless Essentials", issuer: "Cisco Networking Academy", note: "Course", url: "" },
+  { name: "CCNA: Switching, Routing, and Wireless Essentials", issuer: "Cisco Networking Academy", note: "Course", url: "https://www.credly.com/badges/a450a871-5108-4e45-aa5c-272a6cf3e020" },
   { name: "English Proficiency Test (EPrT), score 520", issuer: "Telkom University", note: "CEFR B2", url: "" },
 ];
