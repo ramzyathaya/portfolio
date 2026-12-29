@@ -6,6 +6,18 @@
 <title>Ramzy Athaya Muhammad</title>
 <meta name="claude:search" content="Personal portfolio website of Ramzy Athaya Muhammad, a cybersecurity and network operations candidate. Read about IoT intrusion detection research, security projects, work experience, education and skills, then get in touch by email or LinkedIn. Yellow poster-style page with a drawing of an opened Ethernet cable whose eight wires are labelled with traffic classes. Also: online CV, resume site.">
 <meta name="description" content="Cybersecurity and network operations. IoT intrusion detection research, threat modeling and IT support experience.">
+<link rel="canonical" href="https://ramzyathaya.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramzyathaya.github.io/portfolio/">
+<meta property="og:title" content="Ramzy Athaya Muhammad: cybersecurity and network operations">
+<meta property="og:description" content="Cybersecurity and network operations. IoT intrusion detection research, threat modeling and IT support experience.">
+<meta property="og:image" content="https://ramzyathaya.github.io/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ramzy Athaya Muhammad, with a drawing of an Ethernet cable opened into eight labelled wires">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17160f);--ink:light-dark(#17160f,#f6f2e3);--soft:light-dark(#55524a,#bdb8a6);--rule:light-dark(#17160f,#6b6754);--link:light-dark(#1d4ed8,#ffd02e);--yellow:#ffd02e;--dark:#17160f;--blue:#1d4ed8}
@@ -31,8 +43,10 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
 .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(20px,5vw,72px);align-items:end}
 .who img{width:clamp(104px,17vw,190px);height:auto;display:block}
 .who p{font-size:clamp(17px,1.7vw,20px);line-height:1.45;margin-top:16px;max-width:56ch}
+.who .seek{font-weight:700;margin-top:10px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:1;background:#17160f;color:#fff;padding:12px 16px}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.act a,.act button{font:600 16px/1.2 inherit;font-family:inherit;min-height:46px;padding:12px 20px;border:2px solid var(--dark);background:none;color:var(--dark);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.act a,.act button{font:600 16px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;min-height:46px;padding:12px 20px;border:2px solid var(--dark);background:none;color:var(--dark);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
 .act .main{background:var(--dark);color:#fff}
 .act a:hover,.act button:hover{background:#fff;color:var(--dark)}
 .wire{margin:clamp(14px,2vw,28px) calc(-1*max(5vw,18px)) 0;padding-bottom:18px}
@@ -59,10 +73,12 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
 .end{background:var(--yellow);color:var(--dark)}
 .end h2{margin-bottom:14px}.end .mail{font-size:clamp(18px,3.4vw,34px);font-weight:650;overflow-wrap:anywhere}
 @media(max-width:640px){.two,.row,.sk{grid-template-columns:minmax(0,1fr)}.who{align-items:start}.who>div{display:contents}.who h1{align-self:end}.who .more{grid-column:1/-1;grid-row:2}.who p{margin-top:0}nav{gap:0 14px;font-size:15px;justify-content:space-between}}
+@media(max-width:385px){h1{font-size:29px}.who{column-gap:14px}.who img{width:92px}nav{gap:0 8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="hero"><div class="in">
   <nav aria-label="Sections"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <div class="who">
@@ -70,6 +86,7 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
       <h1>Ramzy Athaya Muhammad</h1>
       <div class="more">
         <p>I work in cybersecurity and network operations. I have supported LAN/WAN networks and users on site, and my master’s research detects attacks in IoT network traffic. Based in Depok, Indonesia.</p>
+        <p class="seek">Looking for roles in SOC analysis, network security or network operations.</p>
         <div class="act"><a class="main" href="mailto:mramzyathaya27@gmail.com">Email me</a><a href="https://www.linkedin.com/in/ramzyathaya">LinkedIn</a></div>
       </div>
     </div>
@@ -81,7 +98,7 @@ nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decor
   </figure>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band" id="research"><div class="in">
   <h2>Detecting IoT attacks with 20% of the labels</h2>
   <p class="lead">Labeling network traffic takes expert time. My master’s research trains a semi-supervised 1D-CNN on a small labeled set, then lets it learn from its own filtered pseudo-labels on the CIC IoT-DIAD 2024 dataset.</p>
