@@ -11,7 +11,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     title: "AI & Machine Learning",
-    evidence: "Used in my master’s research",
+    evidence: "Used in my master’s research. The final model was built in PyTorch.",
     skills: ["Python", "PyTorch", "TensorFlow", "Deep Learning", "1D-CNN", "Semi-Supervised Learning", "Pseudo-Label Filtering", "Data Analysis", "Model Evaluation"],
   },
   {

@@ -10,7 +10,7 @@ export function BackToTop() {
     return () => removeEventListener("scroll", update);
   }, []);
   return show ? (
-    <a href="#" aria-label="Back to top" className="rise fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-xl border border-line bg-solidpanel hover:border-accent">
+    <a href="#" aria-label="Back to top" className="no-print rise fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-xl border border-line bg-solidpanel hover:border-accent">
       <ArrowUp size={20} aria-hidden="true" />
     </a>
   ) : null;

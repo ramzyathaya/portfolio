@@ -1,21 +1,24 @@
 import { asset } from "@/lib/asset";
 
 const screens = [
-  { file: "payme-amount", w: 212, h: 471, caption: "Enter the amount", alt: "PayMe screen for creating a transaction, with an amount field and number pad" },
-  { file: "payme-home", w: 254, h: 568, caption: "See it marked as paid", alt: "PayMe home screen showing a transaction marked Lunas, which means paid" },
-  { file: "payme-login", w: 251, h: 560, caption: "Sign in", alt: "PayMe sign-in screen" },
+  { file: "payme-confirm", caption: "Enter the amount", alt: "PayMe design for confirming a transaction of Rp 100.000, with a number pad" },
+  { file: "payme-qr", caption: "Show the QRIS code", alt: "PayMe design showing a QR code for this sale while waiting for payment" },
+  { file: "payme-received", caption: "Payment received", alt: "PayMe design with a green check mark and the words Pembayaran diterima, which means payment received" },
 ];
 
-/** Real screens from the final project report, with demo data. */
+/** Interface designs from the final project report, with demo data. The short version shows the last two. */
 export function PaymeScreens({ count = 3 }: { count?: 2 | 3 }) {
   return (
+    <div>
     <div className="flex justify-center gap-4 sm:gap-7">
-      {screens.slice(0, count).map(({ file, w, h, caption, alt }) => (
+      {screens.slice(-count).map(({ file, caption, alt }) => (
         <figure key={file} className="w-full max-w-[210px]">
-          <img src={asset(`/projects/${file}.webp`)} width={w} height={h} loading="lazy" alt={alt} className="aspect-[9/20] w-full rounded-2xl border border-line bg-white object-cover object-top" />
+          <img src={asset(`/projects/${file}.webp`)} width={430} height={932} loading="lazy" alt={alt} className="aspect-[430/932] w-full rounded-2xl border border-line bg-white object-cover object-top" />
           <figcaption className="small mt-2.5 text-center leading-snug">{caption}</figcaption>
         </figure>
       ))}
+    </div>
+    <p className="small mt-4 text-center">Interface designs from the project report, with demo data</p>
     </div>
   );
 }

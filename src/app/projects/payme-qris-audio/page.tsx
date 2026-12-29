@@ -39,6 +39,7 @@ export default function Page() {
           <li>All 63 alpha-test scenarios passed</li>
           <li>30 people took part in the beta-test questionnaire</li>
           <li>The k6 load test was run 30 times, and 28 runs finished with no failed requests</li>
+          <li>The report describes a peak of 75 virtual users for run 30, against a server on the local machine. It does not record the peak for the other runs</li>
         </ul>
         <LoadTestChart />
         <p>The load tests also found a limit. In run 22, 18.27% of requests failed and responses slowed sharply, so the system would need more capacity before handling heavy traffic.</p>

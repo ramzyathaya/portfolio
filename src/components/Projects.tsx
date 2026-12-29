@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import { otherProjects, projects, type Project } from "@/data/projects";
 import { asset } from "@/lib/asset";
 import { GitHubIcon } from "./BrandIcons";
 import { PaymeScreens } from "./PaymeScreens";
@@ -53,6 +53,12 @@ export function Projects() {
       <div className="wrap">
         <h2 className="h2 reveal mb-8 lg:mb-10">Featured projects</h2>
         <div className="grid gap-6">{projects.map((p, i) => <Card key={p.slug} project={p} flip={i % 2 === 1} />)}</div>
+        <h3 className="h3 mt-12">Other academic projects</h3>
+        <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+          {otherProjects.map(({ title, period, text }) => (
+            <li key={title} className="border-t border-line py-5"><h4 className="font-semibold">{title}</h4><p className="small mt-0.5">{period}</p><p className="mt-2 leading-relaxed text-muted">{text}</p></li>
+          ))}
+        </ul>
       </div>
     </section>
   );

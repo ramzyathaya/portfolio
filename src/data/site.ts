@@ -1,8 +1,8 @@
 export const site = {
   name: "Ramzy Athaya Muhammad",
-  headline: "Engineering Intelligent Systems. Securing Digital Infrastructure.",
+  headline: "I build machine learning that detects network attacks.",
   intro:
-    "Electrical Engineering graduate specializing in Network Engineering and Cybersecurity, with experience in AI/ML research, network infrastructure, cybersecurity, and software development.",
+    "Electrical Engineering graduate specializing in Network Engineering and Cybersecurity. My research covers intrusion detection for IoT networks, and I have supported networks, computers and users in IT roles.",
   description:
     "Portfolio of Ramzy Athaya Muhammad, Electrical Engineering graduate in network engineering and cybersecurity: IoT intrusion detection research, payment security and IT operations.",
   /** Public address of the site, with no trailing slash. Used for search and link previews. */
@@ -13,8 +13,11 @@ export const site = {
   email: "mramzyathaya27@gmail.com",
   linkedin: { label: "linkedin.com/in/ramzyathaya", href: "https://www.linkedin.com/in/ramzyathaya" },
   github: { label: "github.com/ramzyathaya", href: "https://github.com/ramzyathaya" },
-  /** Replace the file in /public to update your CV. */
-  cv: "/Ramzy-Athaya-Muhammad-CV.pdf",
+  /** Replace the files in /public to update your CVs. */
+  cvs: [
+    { label: "Network CV", file: "/Ramzy-Athaya-Muhammad-CV.pdf" },
+    { label: "AI/ML CV", file: "/Ramzy-Athaya-Muhammad-CV-AI-ML.pdf" },
+  ],
 };
 
 /** Strip under the hero: what a recruiter should know first. */
@@ -27,8 +30,8 @@ export const highlights = [
 
 export const nav = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Expertise" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Expertise" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Research" },
   { id: "contact", label: "Contact" },
@@ -42,5 +45,5 @@ export const about = {
     "Alongside research, I have supported networks, computers and users in IT support roles and in a university security laboratory. I want to build technology that is reliable, intelligent and secure, and to be clear about what it cannot do yet.",
   ],
   rolesHeading: "Roles I am looking for",
-  roles: ["AI / Machine Learning Engineer", "Cybersecurity Engineer", "Network Engineer", "IT Infrastructure Engineer", "IT Support / Technical Operations"],
+  roles: ["Network Engineer", "AI / Machine Learning Engineer"],
 };

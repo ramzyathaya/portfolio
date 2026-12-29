@@ -18,7 +18,7 @@ export default function Page() {
         <p className="font-semibold">Can a model that sees only part of the labels come close to one that sees all of them?</p>
       </Part>
       <Part title="Dataset: CIC IoT-DIAD 2024">
-        <p>The dataset was collected from a controlled network of 105 IoT devices and 33 attacks. I used 374,944 flows in eight classes, each described by 80 numerical features. Flow ID and IP addresses were removed so the model could not simply memorize who was attacking.</p>
+        <p>The dataset was collected from a controlled network of 105 IoT devices and 33 attacks. I used 374,944 flows in eight classes, each described by numerical features. Flow ID and IP addresses were removed so the model could not simply memorize who was attacking.</p>
         <DatasetChart />
         <p className="text-muted">The six largest classes were capped at 60,000 flows. Web and BruteForce stayed small, which makes them the harder test. The split was about 64% training, 16% validation and 20% test.</p>
       </Part>
@@ -32,7 +32,7 @@ export default function Page() {
       </Part>
       <Part title="Model architecture">
         <Architecture />
-        <p className="text-muted">The network is deliberately small, with 130,280 trainable parameters. Dropout is 0.25.</p>
+        <p className="text-muted">The network is deliberately small, with two convolution layers. Dropout is 0.25.</p>
       </Part>
       <Part title="Training workflow">
         <Steps items={[
@@ -56,6 +56,7 @@ export default function Page() {
       <Part title="Limitations and future work">
         <ul className="dash">
           <li><span><strong className="font-semibold">Known attacks only.</strong> This is a closed-set test, so the results do not show that the model can detect new types of attack.</span></li>
+          <li><span><strong className="font-semibold">The gain from pseudo-labels is not isolated.</strong> The paper does not compare against the same network trained on only the 30% labeled part, so these results show label efficiency, not how much pseudo-labeling adds.</span></li>
           <li><span><strong className="font-semibold">One dataset.</strong> Training and test data come from the same source. Other networks may give lower scores.</span></li>
           <li><span><strong className="font-semibold">Time may give hints.</strong> The timestamp was kept as a feature and may reveal when an attack was recorded.</span></li>
         </ul>

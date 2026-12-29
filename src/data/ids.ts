@@ -5,7 +5,7 @@ export const dataset = [
 ];
 
 export const layers = [
-  { name: "Input", detail: "80 flow features" },
+  { name: "Input", detail: "Numerical flow features" },
   { name: "Conv1D, 32 filters", detail: "Batch norm, ReLU, max pool" },
   { name: "Conv1D, 64 filters", detail: "Batch norm, ReLU, max pool" },
   { name: "Dense, 96 units", detail: "Dropout before and after" },

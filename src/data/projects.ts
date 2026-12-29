@@ -14,6 +14,12 @@ export type Project = {
   demo?: string;
 };
 
+/** Smaller academic projects, as listed in the CV. */
+export const otherProjects = [
+  { title: "Hybrid AES-GCM and RSA-OAEP security analysis", period: "2024 – 2025", text: "Compared AES-128/256 and RSA-2048/4096 for protecting data and wrapping session keys, measuring avalanche effect, latency, throughput and storage overhead." },
+  { title: "Video-to-audio steganography", period: "2024 – 2025", text: "Hid MP4 video inside WAV audio using least-significant-bit (LSB) techniques, then evaluated capacity, payload recovery and integrity." },
+];
+
 export const projects: Project[] = [
   {
     slug: "iot-intrusion-detection",

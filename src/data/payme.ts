@@ -9,5 +9,6 @@ export const threats = [
   { threat: "The amount is changed in transit", type: "Tampering", part: "Data in transit", response: "HTTPS/TLS and server-side input validation" },
   { threat: "A user denies making a transaction", type: "Repudiation", part: "Transactions", response: "Log each action with its user and time" },
   { threat: "Credentials are read on a public network", type: "Information disclosure", part: "Data in transit", response: "HTTPS/TLS, with passwords hashed using bcrypt" },
+  { threat: "Heavy traffic overloads the server", type: "Denial of service", part: "API server", response: "None specified. The load tests showed this risk; rate limiting and more capacity are the next step" },
   { threat: "A cashier opens owner or admin features", type: "Elevation of privilege", part: "API server", response: "Check the user’s role on the server" },
 ];

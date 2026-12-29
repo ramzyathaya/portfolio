@@ -1,4 +1,4 @@
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { highlights, site } from "@/data/site";
 import { asset } from "@/lib/asset";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
@@ -21,8 +21,7 @@ export function Hero() {
             <p className="rise mt-5 max-w-[37rem] text-lg leading-relaxed text-muted" style={wait(0.12)}>{site.intro}</p>
             <div className="rise mt-7 flex flex-wrap items-center gap-3" style={wait(0.18)}>
               <a href="#projects" className="btn btn-main">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-              <a href={asset(site.cv)} download className="btn">Download CV <Download size={17} aria-hidden="true" /></a>
-              <a href="#contact" className="btn">Contact <Mail size={17} aria-hidden="true" /></a>
+              {site.cvs.map(({ label, file }) => <a key={file} href={asset(file)} download className="btn">{label} <Download size={17} aria-hidden="true" /></a>)}
               <span className="flex">
                 <a className="icon-btn" href={site.linkedin.href} aria-label="LinkedIn"><LinkedInIcon /></a>
                 <a className="icon-btn" href={site.github.href} aria-label="GitHub"><GitHubIcon /></a>

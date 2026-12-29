@@ -100,6 +100,22 @@
 @keyframes fill-line { from { transform: scaleY(0); } }
 @keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
+/* Paper: light colors, no scroll-driven hiding, no floating controls. */
+@media print {
+  :root:root {
+    color-scheme: light;
+    --bg: #fff; --panel: transparent; --panel-solid: #fff; --line: #d4d4d8; --ink: #09090b; --muted: #52525b;
+    --accent: #1d4ed8; --solid: #1d4ed8; --alert: #c81e1e; --chart: #1d4ed8;
+  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body > header, a[href="#main"], a[href="#content"], .no-print, canvas { display: none !important; }
+  .section { padding-block: 28px; }
+  .scroll { overflow: visible; break-inside: avoid; }
+  .card, .data tr, figure, li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
