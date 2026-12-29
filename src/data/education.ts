@@ -1,5 +1,5 @@
 export const education = [
-  { degree: "Master’s Degree in Electrical Engineering", school: "Telkom University, Bandung", detail: "Network Engineering and Cybersecurity. GPA 3.50/4.00", period: "Sep 2025 – Aug 2026" },
+  { degree: "Master’s Degree in Electrical Engineering", school: "Telkom University, Bandung", detail: "Network Engineering and Cybersecurity. GPA 3.59/4.00", period: "Sep 2025 – Aug 2026" },
   { degree: "Bachelor’s Degree in Computer Engineering", school: "Telkom University, Bandung", detail: "GPA 3.42/4.00", period: "Aug 2021 – Jul 2025" },
 ];
 
