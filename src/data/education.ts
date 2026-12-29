@@ -4,10 +4,10 @@ export const education = [
 ];
 
 export const publication = {
-  title: "Performance Evaluation of Semi-Supervised 1D-CNN for IoT Network Intrusion Detection Using CIC IoT-DIAD 2024",
+  title: "Performance Evaluation of Semi-Supervised 1D-CNN for IoT Network Intrusion Detection using CIC IoT-DIAD 2024",
   venue: "ICONS-IoT 2026",
   status: "Accepted conference paper",
-  authors: ["Ramzy Athaya Muhammad", "Favian Dewanta", "Nyoman Bogi Aditya Karna"],
+  authors: ["Ramzy Athaya Muhammad", "Favian Dewanta", "Nyoman Karna"],
   abstract:
     "Supervised intrusion detection depends on expert-labeled traffic, which is expensive to obtain and maintain. This paper evaluates a 1D-CNN that starts from a small labeled set and learns from its own filtered predictions. With 30% of the labels, it stays within 0.0006 Macro-F1 of the same network trained on all of them. The evaluation is closed-set on a single dataset.",
   /** Buttons appear when these are filled in. */
