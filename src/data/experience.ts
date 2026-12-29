@@ -1,45 +1,48 @@
-export type Role = { role: string; org: string; period: string; points: string[] };
+export type Role = { role: string; org: string; period: string; points: string[]; skills: string[] };
 
-/** Most recently finished first. Matches the CV in /public. */
+/** Job titles and dates match the CV in /public. Most recently finished first. */
 export const experience: Role[] = [
-  {
-    role: "Staff, Entrepreneurship Department",
-    org: "HMTK Computer Engineering, Telkom University",
-    period: "December 2024 – December 2025",
-    points: [
-      "Supported programs for official apparel, merchandise, event branding and student-community initiatives.",
-      "Coordinated logistics, vendor communication, budget planning and team operations.",
-    ],
-  },
   {
     role: "Laboratory Assistant",
     org: "Security Laboratory (SECULAB), Telkom University",
-    period: "May 2024 – September 2025",
+    period: "May 2024 – Sep 2025",
     points: [
-      "Maintained laboratory computers, networking devices and security tools.",
-      "Guided students through hands-on sessions and troubleshot system and network issues.",
-      "Prepared cybersecurity and network defense learning materials and simulations with faculty.",
+      "Kept laboratory computers, networking devices and security tools ready for cybersecurity and network defense classes.",
+      "Guided students through practical sessions and fixed system and network problems as they came up.",
+      "Prepared learning materials and network defense simulations with faculty, and documented technical procedures.",
     ],
+    skills: ["Security tools", "Network troubleshooting", "Technical documentation", "Teaching"],
   },
   {
     role: "IT Support / IT Technician Intern",
     org: "BP3IP Jakarta",
-    period: "July 2024 – September 2024",
+    period: "Jul 2024 – Sep 2024",
     points: [
-      "Monitored network performance and supported LAN/WAN connectivity.",
+      "Monitored network performance and supported LAN/WAN connectivity to help keep services available.",
       "Supported user accounts, backups, software updates and information security procedures under IT staff supervision.",
-      "Diagnosed endpoint, software and connectivity issues.",
-      "Maintained hardware and software asset records.",
+      "Diagnosed endpoint, software and connectivity faults, and kept hardware and software asset records.",
     ],
+    skills: ["LAN/WAN", "User administration", "Backups", "Endpoint support", "Asset records"],
   },
   {
     role: "IT Support Technician",
     org: "PUSDATIN Kemdikbudristek",
-    period: "October 2019 – December 2019",
+    period: "Oct 2019 – Dec 2019",
     points: [
       "Supported LAN/WAN operations and network monitoring.",
-      "Diagnosed endpoint and software issues, and assisted users with updates and technical support.",
-      "Performed preventive maintenance and supported infrastructure documentation.",
+      "Diagnosed endpoint and software faults, and helped users with updates and technical issues.",
+      "Carried out preventive maintenance and supported infrastructure documentation.",
     ],
+    skills: ["LAN/WAN", "Network monitoring", "Preventive maintenance", "User support"],
+  },
+];
+
+export const organizations: Role[] = [
+  {
+    role: "Staff, Entrepreneurship Department",
+    org: "HMTK Computer Engineering, Telkom University",
+    period: "Dec 2024 – Dec 2025",
+    points: ["Coordinated logistics, vendors, budgets and team operations for apparel, merchandise and event branding programs."],
+    skills: ["Coordination", "Budget planning", "Vendor communication"],
   },
 ];

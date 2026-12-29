@@ -1,6 +1,6 @@
 # Ramzy Athaya Muhammad: portfolio
 
-Next.js (App Router), TypeScript, Tailwind CSS and Motion. It builds to static files in `out/`.
+Next.js (App Router), TypeScript and Tailwind CSS. Animations use CSS and one small canvas, with no animation library. It builds to static files in `out/`.
 
 ## Run it
 
@@ -17,13 +17,15 @@ npm run preview    # serves out/ locally
 | --- | --- |
 | Name, tagline, availability, email, links, About text | `src/data/site.ts` |
 | Skills | `src/data/skills.ts` |
-| Projects, screenshots, GitHub and demo links | `src/data/projects.ts` |
+| Project cards, GitHub, paper and demo links | `src/data/projects.ts` |
+| Case study text | `src/app/projects/*/page.tsx` |
+| Case study figures | `src/data/ids.ts`, `src/data/payme.ts` |
 | Work experience | `src/data/experience.ts` |
 | Education, publication, paper and conference links | `src/data/education.ts` |
 | Colors and animations | `src/app/globals.css` |
 | CV | replace `public/Ramzy-Athaya-Muhammad-CV.pdf` |
 
-To add a project screenshot, put it in `public/projects/` and set `image: "/projects/name.webp"`.
+PayMe screenshots are in `public/projects/` and listed in `src/components/PaymeScreens.tsx`.
 GitHub, demo, paper and conference buttons appear once their links are filled in.
 
 ## Deploy

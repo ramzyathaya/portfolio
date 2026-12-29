@@ -1,50 +1,58 @@
-import { ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
+import { asset } from "@/lib/asset";
 import { GitHubIcon } from "./BrandIcons";
-import { ProjectVisual } from "./ProjectVisual";
-import { Reveal } from "./Reveal";
-import { Spotlight } from "./Spotlight";
+import { PaymeScreens } from "./PaymeScreens";
+import { TrafficDiagram } from "./TrafficDiagram";
 
-const link = "inline-flex min-h-11 items-center gap-2 font-medium text-accent underline-offset-4 hover:underline";
+const visuals: Record<string, React.ReactNode> = {
+  "iot-intrusion-detection": <TrafficDiagram />,
+  "payme-qris-audio": <PaymeScreens count={2} />,
+};
 
-function Links({ project }: { project: Project }) {
-  const { github, demo, name } = project;
+function Card({ project: p, flip }: { project: Project; flip: boolean }) {
   return (
-    <div className="mt-auto flex flex-wrap gap-x-6 pt-5">
-      {github && <a className={link} href={github} aria-label={`${name} on GitHub`}><GitHubIcon size={17} /> GitHub</a>}
-      {demo && <a className={link} href={demo} aria-label={`${name} demo`}>Demo <ArrowUpRight size={17} aria-hidden="true" /></a>}
-      {!github && !demo && <a className={link} href="#contact">Ask me about this<span className="sr-only"> project: {name}</span> <MessageSquare size={16} aria-hidden="true" /></a>}
-    </div>
+    <article className="card reveal overflow-hidden">
+      <div className="grid lg:grid-cols-2">
+        <div className={`grid items-center border-b border-line p-5 sm:p-8 lg:border-b-0 ${flip ? "lg:order-last lg:border-l" : "lg:border-r"}`}>{visuals[p.slug]}</div>
+        <div className="p-5 sm:p-8">
+          <h3 className="text-2xl font-semibold leading-tight tracking-[-0.025em] sm:text-[1.75rem]">{p.title}</h3>
+          <p className="small mt-2">{p.subtitle}</p>
+          <p className="mt-4 text-lg leading-relaxed">{p.summary}</p>
+          <dl className="mt-5 grid gap-4 leading-relaxed">
+            <div><dt className="font-semibold">Problem</dt><dd className="text-muted">{p.problem}</dd></div>
+            <div><dt className="font-semibold">My contribution</dt><dd className="text-muted">{p.contribution}</dd></div>
+            <div><dt className="font-semibold">Key details</dt><dd className="mt-1 text-muted"><ul className="dash">{p.details.map((d) => <li key={d}>{d}</li>)}</ul></dd></div>
+          </dl>
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+        </div>
+      </div>
+      <div className="grid items-center gap-5 border-t border-line p-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <dl className="grid grid-cols-3 gap-4 sm:max-w-2xl">
+          {p.results.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="small leading-snug">{label}</dt>
+              <dd className="whitespace-nowrap text-[clamp(1.2rem,4.6vw,1.9rem)] font-semibold tracking-[-0.03em]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {p.github && <a className="link" href={p.github}><GitHubIcon size={17} /> GitHub<span className="sr-only">: {p.title}</span></a>}
+          {p.paper && <a className="link" href={p.paper}><FileText size={17} aria-hidden="true" /> Paper</a>}
+          {p.demo && <a className="link" href={p.demo}>Demo <ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">: {p.title}</span></a>}
+          <a className="btn btn-main" href={asset(`/projects/${p.slug}/`)}>Read the case study<span className="sr-only">: {p.title}</span> <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </article>
   );
 }
 
-const Tags = ({ tags }: { tags: string[] }) => (
-  <ul className="mt-5 flex flex-wrap gap-2">{tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
-);
-
 export function Projects() {
   return (
-    <section id="projects" className="section border-t border-line">
+    <section id="projects" className="section">
       <div className="wrap">
-        <Reveal><h2 className="h2 mb-10 lg:mb-14">Featured projects</h2></Reveal>
-        <div className="grid gap-4">
-          {projects.map((p, i) => (
-            <Reveal key={p.slug}>
-              <Spotlight className="grid lg:grid-cols-2">
-                <div className={`grid items-center border-b border-line p-5 sm:p-8 lg:border-b-0 ${i % 2 ? "lg:order-last lg:border-l" : "lg:border-r"}`}><ProjectVisual project={p} /></div>
-                <div className="flex flex-col p-6 sm:p-8">
-                  {p.name !== p.title && <p className="mb-2 text-[15px] text-muted">{p.name}</p>}
-                  <h3 className="text-2xl font-semibold leading-tight tracking-tight sm:text-[1.75rem]">{p.title}</h3>
-                  <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
-                  {p.highlights && <ul className="mt-5 grid gap-2">{p.highlights.map((h) => <li key={h} className="flex gap-3"><span className="mt-[0.7em] h-px w-4 shrink-0 bg-accent" />{h}</li>)}</ul>}
-                  <Tags tags={p.tags} />
-                  <Links project={p} />
-                </div>
-              </Spotlight>
-            </Reveal>
-          ))}
-        </div>
-        {projects.some((p) => !p.image) && <p className="mt-5 text-[15px] text-muted">Project visuals are illustrations, not screenshots.</p>}
+        <h2 className="h2 reveal mb-8 lg:mb-10">Featured projects</h2>
+        <div className="grid gap-6">{projects.map((p, i) => <Card key={p.slug} project={p} flip={i % 2 === 1} />)}</div>
       </div>
     </section>
   );

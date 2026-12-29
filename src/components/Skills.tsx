@@ -1,32 +1,22 @@
-import { BrainCircuit, CodeXml, Network, ShieldCheck } from "lucide-react";
 import { skillGroups } from "@/data/skills";
-import { Reveal } from "./Reveal";
-import { Spotlight } from "./Spotlight";
-
-const icons = { brain: BrainCircuit, shield: ShieldCheck, network: Network, code: CodeXml };
 
 export function Skills() {
   return (
-    <section id="skills" className="section border-t border-line">
+    <section id="skills" className="section">
       <div className="wrap">
-        <Reveal><h2 className="h2 mb-10 lg:mb-14">Technical expertise</h2></Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
-          {skillGroups.map(({ title, icon, level, skills }, i) => {
-            const Icon = icons[icon];
-            return (
-              <Reveal key={title} delay={(i % 2) * 0.08} className="grid">
-                <Spotlight className="p-6 sm:p-8">
-                  <Icon size={26} strokeWidth={1.6} className="text-accent" aria-hidden="true" />
-                  <h3 className="mt-5 text-xl font-semibold tracking-tight">{title}</h3>
-                  <p className="mt-1 text-[15px] text-muted">{level}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {skills.map((s) => <li key={s} className="tag !text-ink">{s}</li>)}
-                  </ul>
-                </Spotlight>
-              </Reveal>
-            );
-          })}
-        </div>
+        <h2 className="h2 reveal mb-8 lg:mb-10">Technical expertise</h2>
+        {skillGroups.map(({ title, evidence, skills, fundamentals }) => (
+          <div key={title} className="reveal grid gap-x-10 gap-y-4 border-t border-line py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:py-7">
+            <div>
+              <h3 className="h3">{title}</h3>
+              <p className="small mt-1">{evidence}</p>
+            </div>
+            <div>
+              <ul className="flex flex-wrap gap-2">{skills.map((s) => <li key={s} className="tag bg-panel">{s}</li>)}</ul>
+              {fundamentals && <p className="small mt-3">Fundamentals: {fundamentals.join(", ")}</p>}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

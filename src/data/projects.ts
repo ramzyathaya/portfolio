@@ -1,46 +1,56 @@
 export type Project = {
   slug: string;
-  name: string;
   title: string;
-  description: string;
-  highlights?: string[];
+  subtitle: string;
+  summary: string;
+  problem: string;
+  contribution: string;
+  details: string[];
+  results: { value: string; label: string }[];
   tags: string[];
-  /** Built-in illustration, used until you add a screenshot. */
-  visual: "ids" | "payme";
-  /** Put a screenshot in /public/projects and set, for example, "/projects/payme.webp". */
-  image?: string;
-  /** Buttons appear when these are filled in. Until then the card links to Contact. */
+  /** Buttons appear when these are filled in. */
   github?: string;
+  paper?: string;
   demo?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "ids",
-    name: "IoT Network Intrusion Detection System",
-    title: "Semi-Supervised 1D-CNN Intrusion Detection System",
-    description:
-      "A semi-supervised deep learning approach to IoT network intrusion detection using the CIC IoT-DIAD 2024 dataset. The research investigates how pseudo-label filtering can reduce the need for labeled data while maintaining high classification performance.",
-    highlights: [
-      "Separates benign traffic from seven attack categories",
-      "Keeps a pseudo-label only when the model is confident and its uncertainty is low",
-      "Compares semi-supervised training with full supervision, class by class",
+    slug: "iot-intrusion-detection",
+    title: "IoT Network Intrusion Detection System",
+    subtitle: "Master’s research, 2026. Paper accepted at ICONS-IoT 2026.",
+    summary: "A semi-supervised 1D-CNN that sorts IoT network traffic into benign traffic and seven attack categories.",
+    problem: "Intrusion detection models usually need fully labeled traffic, and labeling takes expert time.",
+    contribution: "Built and trained the model, compared it with full supervision, analyzed results class by class, and wrote the paper as first author.",
+    details: [
+      "Pseudo-labels are kept only at 0.90 confidence or higher, with low uncertainty",
+      "Trained and tested on 374,944 flows from CIC IoT-DIAD 2024",
+      "Closed-set study: unseen attack types remain future work",
     ],
-    tags: ["Semi-Supervised Learning", "1D-CNN", "Pseudo-Label Filtering", "IoT Network Security", "CIC IoT-DIAD 2024"],
-    visual: "ids",
+    results: [
+      { value: "99.89%", label: "Accuracy" },
+      { value: "99.72%", label: "Macro-F1" },
+      { value: "30%", label: "Labeled data used" },
+    ],
+    tags: ["Python", "PyTorch", "1D-CNN", "Semi-supervised learning", "CIC IoT-DIAD 2024"],
   },
   {
-    slug: "payme",
-    name: "PayMe QRIS Audio",
+    slug: "payme-qris-audio",
     title: "PayMe QRIS Audio",
-    description:
-      "A QRIS-based payment security concept that helps micro and small businesses reduce payment fraud by announcing each transaction aloud with text-to-speech.",
-    highlights: [
-      "Checks payment status and logs each transaction, so a faked proof of payment is easier to catch",
-      "Threat-modeled with STRIDE across the app, web administration, API, payment gateway and notifications",
-      "Tested with 63 alpha-test scenarios and k6 load testing",
+    subtitle: "Bachelor’s final project, 2025. Team of three.",
+    summary: "A payment app for small merchants that creates a new QRIS code for each sale and says out loud when the money has arrived.",
+    problem: "Customers can show an edited screenshot as proof of payment, and a busy cashier has no quick way to check it.",
+    contribution: "Designed the transaction-verification workflow, applied STRIDE threat modeling across the system, and validated it through functional and load testing.",
+    details: [
+      "The amount is fixed in the code, so the buyer cannot change it",
+      "The voice depends on the recorded transaction status, not on the customer’s screen",
+      "Load tests also showed where the system starts to fail",
     ],
-    tags: ["Application Development", "QRIS Integration Concept", "Text-to-Speech", "Fraud Mitigation"],
-    visual: "payme",
+    results: [
+      { value: "63 / 63", label: "Alpha-test scenarios passed" },
+      { value: "27 / 30", label: "Load tests with p95 under 1 s" },
+      { value: "30", label: "Beta-test respondents" },
+    ],
+    tags: ["Flutter", "Go", "Next.js", "PostgreSQL", "QRIS via Midtrans", "Text-to-speech", "STRIDE", "k6"],
   },
 ];

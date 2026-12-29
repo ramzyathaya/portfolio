@@ -1,35 +1,34 @@
 export type SkillGroup = {
   title: string;
-  icon: "brain" | "shield" | "network" | "code";
-  /** Says where the skills were used. Edit this rather than adding percentages. */
-  level: string;
+  /** Where the skills were used. Keep this truthful rather than adding ratings. */
+  evidence: string;
   skills: string[];
+  /** Studied or supported, but not a main responsibility so far. */
+  fundamentals?: string[];
 };
 
-/** Matches the CV in /public. */
+/** Every entry is backed by the CV, the research paper or a project. */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Artificial Intelligence & Machine Learning",
-    icon: "brain",
-    level: "Applied in master’s research",
-    skills: ["Python", "TensorFlow", "Machine Learning", "Deep Learning", "1D-CNN", "Semi-Supervised Learning", "Pseudo-Label Filtering"],
+    title: "AI & Machine Learning",
+    evidence: "Used in my master’s research",
+    skills: ["Python", "PyTorch", "TensorFlow", "Deep Learning", "1D-CNN", "Semi-Supervised Learning", "Pseudo-Label Filtering", "Data Analysis", "Model Evaluation"],
   },
   {
     title: "Cybersecurity",
-    icon: "shield",
-    level: "Applied in research and projects, with SOC fundamentals",
-    skills: ["Network-Traffic Analysis", "Intrusion Detection", "Attack Classification", "STRIDE Threat Modeling", "Incident Documentation", "SOC Monitoring Fundamentals", "Hardening Fundamentals", "Vulnerability-Assessment Fundamentals"],
+    evidence: "Used in research, PayMe and laboratory work",
+    skills: ["Network Traffic Analysis", "Intrusion Detection Systems (IDS)", "Attack Classification", "STRIDE Threat Modeling", "Security Documentation"],
+    fundamentals: ["Security monitoring (SOC)", "Vulnerability assessment", "Hardening", "Firewalls", "Patch management"],
   },
   {
-    title: "Network Operations",
-    icon: "network",
-    level: "Applied in IT support and lab work",
-    skills: ["TCP/IP", "LAN/WAN", "IP Addressing", "Routing and Switching Fundamentals", "Network-Performance Monitoring", "Connectivity Troubleshooting", "Preventive Maintenance"],
+    title: "Network Engineering",
+    evidence: "Used in IT support and laboratory work",
+    skills: ["TCP/IP", "LAN/WAN", "IP Addressing", "Network Troubleshooting", "Network Performance Monitoring", "Preventive Maintenance"],
+    fundamentals: ["Routing and switching"],
   },
   {
     title: "Software & Tools",
-    icon: "code",
-    level: "Applied in research and projects",
-    skills: ["Python", "Git", "REST APIs", "k6 Load Testing", "Technical Documentation"],
+    evidence: "Used in research and projects",
+    skills: ["Python", "Git / GitHub", "REST APIs", "k6 Load Testing", "Technical Documentation"],
   },
 ];

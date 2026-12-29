@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
+import { BackToTop } from "@/components/BackToTop";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { site } from "@/data/site";
 import { asset } from "@/lib/asset";
 import "./globals.css";
 
-const title = `${site.name} | AI, Networking and Cybersecurity`;
-const preview = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}. ${site.tagline}` };
+const title = `${site.name} | AI, Network Engineering and Cybersecurity`;
+const preview = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}. ${site.headline}` };
 
 export const metadata: Metadata = {
   title,
@@ -28,7 +31,10 @@ const person = {
   name: site.name,
   url: `${site.url}/`,
   email: `mailto:${site.email}`,
-  alumniOf: "Telkom University",
+  description: site.intro,
+  image: `${site.url}/og.png`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Telkom University" },
+  knowsAbout: ["Machine learning", "Intrusion detection", "Network engineering", "Cybersecurity", "Threat modeling"],
   sameAs: [site.linkedin.href, site.github.href],
 };
 
@@ -37,12 +43,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
       <body className="antialiased">
-        {children}
+        <a href="#main" className="btn btn-main fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
+        <Navbar />
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <Footer />
+        <BackToTop />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
