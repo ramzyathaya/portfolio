@@ -40,8 +40,8 @@ export function Education() {
         <div className={block}>
           <h3 className="h3">Credentials</h3>
           <ul className="grid gap-6 sm:grid-cols-2">
-            {credentials.map(({ name, issuer, note }) => (
-              <li key={name}><h4 className="text-lg font-semibold leading-snug">{name}</h4><p className="mt-1">{issuer}</p><p className="small mt-1">{note}</p></li>
+            {credentials.map(({ name, issuer, note, url }) => (
+              <li key={name}><h4 className="text-lg font-semibold leading-snug">{name}</h4><p className="mt-1">{issuer}</p><p className="small mt-1">{note}</p>{url && <a className="link" href={url}>View certificate<span className="sr-only">: {name}</span></a>}</li>
             ))}
           </ul>
         </div>

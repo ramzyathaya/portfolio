@@ -24,7 +24,7 @@ export const projects: Project[] = [
   {
     slug: "iot-intrusion-detection",
     title: "IoT Network Intrusion Detection System",
-    subtitle: "Master’s research, 2026. Paper accepted at ICONS-IoT 2026.",
+    subtitle: "Master’s research, 2026. Paper accepted at IEEE ICONS-IoT 2026.",
     summary: "A semi-supervised 1D-CNN that sorts IoT network traffic into benign traffic and seven attack categories.",
     problem: "Intrusion detection models usually need fully labeled traffic, and labeling takes expert time.",
     contribution: "Built and trained the model, compared it with full supervision, analyzed results class by class, and wrote the paper as first author.",

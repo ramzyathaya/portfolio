@@ -24,7 +24,7 @@ export const site = {
 export const highlights = [
   { label: "Master’s degree", value: "Electrical Engineering, Telkom University" },
   { label: "Specialization", value: "Network Engineering and Cybersecurity" },
-  { label: "Research", value: "Paper accepted at ICONS-IoT 2026" },
+  { label: "Research", value: "Paper accepted at IEEE ICONS-IoT 2026" },
   { label: "Location", value: site.location },
 ];
 

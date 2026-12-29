@@ -5,7 +5,7 @@ export const education = [
 
 export const publication = {
   title: "Performance Evaluation of Semi-Supervised 1D-CNN for IoT Network Intrusion Detection using CIC IoT-DIAD 2024",
-  venue: "ICONS-IoT 2026",
+  venue: "IEEE ICONS-IoT 2026",
   status: "Accepted conference paper",
   authors: ["Ramzy Athaya Muhammad", "Favian Dewanta", "Nyoman Karna"],
   abstract:
@@ -15,7 +15,8 @@ export const publication = {
   conferenceUrl: "",
 };
 
+/** A certificate link appears when url is filled in. */
 export const credentials = [
-  { name: "CCNA: Switching, Routing, and Wireless Essentials", issuer: "Cisco Networking Academy", note: "Course" },
-  { name: "English Proficiency Test (EPrT), score 520", issuer: "Telkom University", note: "CEFR B2" },
+  { name: "CCNA: Switching, Routing, and Wireless Essentials", issuer: "Cisco Networking Academy", note: "Course", url: "" },
+  { name: "English Proficiency Test (EPrT), score 520", issuer: "Telkom University", note: "CEFR B2", url: "" },
 ];

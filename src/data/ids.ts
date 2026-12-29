@@ -1,4 +1,4 @@
-/** Figures from the accepted ICONS-IoT 2026 paper. */
+/** Figures from the accepted IEEE ICONS-IoT 2026 paper. */
 export const dataset = [
   { name: "Benign", rows: 60000 }, { name: "DDoS", rows: 60000 }, { name: "DoS", rows: 60000 }, { name: "Mirai", rows: 60000 },
   { name: "Recon", rows: 60000 }, { name: "Spoofing", rows: 60000 }, { name: "Web", rows: 11325 }, { name: "BruteForce", rows: 3619 },

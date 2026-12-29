@@ -25,7 +25,7 @@ export const experience: Role[] = [
     skills: ["LAN/WAN", "User administration", "Backups", "Endpoint support", "Asset records"],
   },
   {
-    role: "IT Support Technician",
+    role: "IT Support Technician Intern",
     org: "PUSDATIN Kemdikbudristek",
     period: "Oct 2019 – Dec 2019",
     points: [
