@@ -50,6 +50,7 @@ export default function Page() {
           <li>Uploaded captures are deleted after analysis</li>
           <li>Model files load only if their SHA-256 checksum matches the registry</li>
           <li>84 backend tests, run against PostgreSQL and Redis, and 9 frontend tests</li>
+          <li>Every push to GitHub runs these tests again and starts the full application in Docker</li>
         </ul>
       </Part>
       <Part title="Limitations and next steps">

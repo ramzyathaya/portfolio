@@ -57,7 +57,7 @@ export const projects: Project[] = [
       { value: "0.62%", label: "Normal flows flagged by mistake" },
       { value: "0.6–0.8 s", label: "Alert after a lab port scan began" },
     ],
-    tags: ["Python", "FastAPI", "React", "TypeScript", "scikit-learn", "SHAP", "Scapy", "PostgreSQL", "Redis", "Docker"],
+    tags: ["Python", "FastAPI", "React", "TypeScript", "scikit-learn", "SHAP", "Scapy", "PostgreSQL", "Redis", "Docker", "GitHub Actions"],
     github: "https://github.com/ramzyathaya/netsentry-ai",
   },
   {
