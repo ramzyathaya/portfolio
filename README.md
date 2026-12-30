@@ -23,7 +23,7 @@ npm run preview    # serves out/ locally
 | Work experience | `src/data/experience.ts` |
 | Education, publication, paper and conference links | `src/data/education.ts` |
 | Colors and animations | `src/app/globals.css` |
-| CV | replace the PDFs in `public/`, listed under `cvs` in `src/data/site.ts` |
+| CV | replace the PDF in `public/`, set under `cv` in `src/data/site.ts` |
 
 PayMe screenshots are in `public/projects/` and listed in `src/components/PaymeScreens.tsx`.
 NetSentry AI screenshots are in the same folder and listed in `src/components/NetSentryScreens.tsx`.

@@ -15,7 +15,7 @@ export function Contact() {
           <div className="mt-7 flex flex-wrap gap-3">
             <a className="btn btn-main" href={`mailto:${site.email}`}>Send an email <Mail size={17} aria-hidden="true" /></a>
             <CopyEmail email={site.email} />
-            {site.cvs.map(({ label, file }) => <a key={file} href={asset(file)} download className="btn">{label} <Download size={17} aria-hidden="true" /></a>)}
+            <a href={asset(site.cv.file)} download className="btn">{site.cv.label} <Download size={17} aria-hidden="true" /></a>
           </div>
         </div>
         <ul className="self-end [overflow-wrap:anywhere]">

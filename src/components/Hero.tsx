@@ -21,7 +21,7 @@ export function Hero() {
             <p className="rise mt-5 max-w-[37rem] text-lg leading-relaxed text-muted" style={wait(0.12)}>{site.intro}</p>
             <div className="rise mt-7 flex flex-wrap items-center gap-3" style={wait(0.18)}>
               <a href="#projects" className="btn btn-main">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-              {site.cvs.map(({ label, file }) => <a key={file} href={asset(file)} download className="btn">{label} <Download size={17} aria-hidden="true" /></a>)}
+              <a href={asset(site.cv.file)} download className="btn">{site.cv.label} <Download size={17} aria-hidden="true" /></a>
               <span className="flex">
                 <a className="icon-btn" href={site.linkedin.href} aria-label="LinkedIn"><LinkedInIcon /></a>
                 <a className="icon-btn" href={site.github.href} aria-label="GitHub"><GitHubIcon /></a>

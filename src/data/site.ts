@@ -13,11 +13,8 @@ export const site = {
   email: "mramzyathaya27@gmail.com",
   linkedin: { label: "linkedin.com/in/ramzyathaya", href: "https://www.linkedin.com/in/ramzyathaya" },
   github: { label: "github.com/ramzyathaya", href: "https://github.com/ramzyathaya" },
-  /** Replace the files in /public to update your CVs. */
-  cvs: [
-    { label: "Network CV", file: "/Ramzy-Athaya-Muhammad-CV.pdf" },
-    { label: "AI/ML CV", file: "/Ramzy-Athaya-Muhammad-CV-AI-ML.pdf" },
-  ],
+  /** Replace the file in /public to update your CV. */
+  cv: { label: "Download CV", file: "/Ramzy-Athaya-Muhammad-CV.pdf" },
 };
 
 /** Strip under the hero: what a recruiter should know first. */
