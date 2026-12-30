@@ -2,12 +2,14 @@ import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { otherProjects, projects, type Project } from "@/data/projects";
 import { asset } from "@/lib/asset";
 import { GitHubIcon } from "./BrandIcons";
+import { NetSentryScreen } from "./NetSentryScreens";
 import { PaymeScreens } from "./PaymeScreens";
 import { TopologyDiagram } from "./TopologyDiagram";
 import { TrafficDiagram } from "./TrafficDiagram";
 
 const visuals: Record<string, React.ReactNode> = {
   "iot-intrusion-detection": <TrafficDiagram />,
+  "netsentry-ai": <NetSentryScreen name="overview" />,
   "secure-branch-network": <TopologyDiagram />,
   "payme-qris-audio": <PaymeScreens count={2} />,
 };

@@ -41,6 +41,25 @@ export const projects: Project[] = [
     tags: ["Python", "PyTorch", "1D-CNN", "Semi-supervised learning", "CIC IoT-DIAD 2024"],
   },
   {
+    slug: "netsentry-ai",
+    title: "NetSentry AI",
+    subtitle: "Personal project, 2026. Built with AI assistance.",
+    summary: "A network monitoring platform that scores traffic with machine learning, explains each score and groups suspicious activity into alerts.",
+    problem: "A detection model can mark hundreds of flows during a single attack. Analysts need to know what happened, how serious it is and why it was flagged.",
+    contribution: "Built the platform with AI assistance: packet capture, model training and evaluation, API, dashboard, automated tests and Docker deployment.",
+    details: [
+      "Reads live traffic, PCAP and CSV files, or clearly labeled synthetic data",
+      "Tested on later traffic, without timestamps or IP addresses as model inputs",
+      "Live capture tested only in an isolated Docker lab, not on a real network",
+    ],
+    results: [
+      { value: "94.2%", label: "Attack flows detected in test data" },
+      { value: "0.62%", label: "Normal flows flagged by mistake" },
+      { value: "0.6–0.8 s", label: "Alert after a lab port scan began" },
+    ],
+    tags: ["Python", "FastAPI", "React", "TypeScript", "scikit-learn", "SHAP", "Scapy", "PostgreSQL", "Redis", "Docker"],
+  },
+  {
     slug: "secure-branch-network",
     title: "Secure Branch Network",
     subtitle: "Personal lab project, 2026. Built with AI assistance.",

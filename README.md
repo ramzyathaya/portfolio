@@ -19,13 +19,14 @@ npm run preview    # serves out/ locally
 | Skills | `src/data/skills.ts` |
 | Project cards, GitHub, paper and demo links | `src/data/projects.ts` |
 | Case study text | `src/app/projects/*/page.tsx` |
-| Case study figures | `src/data/ids.ts`, `src/data/network.ts`, `src/data/payme.ts` |
+| Case study figures | `src/data/ids.ts`, `src/data/netsentry.ts`, `src/data/network.ts`, `src/data/payme.ts` |
 | Work experience | `src/data/experience.ts` |
 | Education, publication, paper and conference links | `src/data/education.ts` |
 | Colors and animations | `src/app/globals.css` |
 | CV | replace the PDFs in `public/`, listed under `cvs` in `src/data/site.ts` |
 
 PayMe screenshots are in `public/projects/` and listed in `src/components/PaymeScreens.tsx`.
+NetSentry AI screenshots are in the same folder and listed in `src/components/NetSentryScreens.tsx`.
 GitHub, demo, paper and conference buttons appear once their links are filled in.
 
 ## Deploy
