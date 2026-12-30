@@ -58,7 +58,6 @@ export const projects: Project[] = [
       { value: "0.6–0.8 s", label: "Alert after a lab port scan began" },
     ],
     tags: ["Python", "FastAPI", "React", "TypeScript", "scikit-learn", "SHAP", "Scapy", "PostgreSQL", "Redis", "Docker", "GitHub Actions"],
-    github: "https://github.com/ramzyathaya/netsentry-ai",
   },
   {
     slug: "secure-branch-network",
@@ -78,7 +77,6 @@ export const projects: Project[] = [
       { value: "35–40 s", label: "Silent failure without BFD" },
     ],
     tags: ["FRRouting", "OSPF", "BFD", "VLAN", "WireGuard", "nftables", "Docker", "Python", "GitHub Actions"],
-    github: "https://github.com/ramzyathaya/secure-branch-network",
   },
   {
     slug: "payme-qris-audio",
