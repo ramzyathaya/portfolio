@@ -41,6 +41,26 @@ export const projects: Project[] = [
     tags: ["Python", "PyTorch", "1D-CNN", "Semi-supervised learning", "CIC IoT-DIAD 2024"],
   },
   {
+    slug: "secure-branch-network",
+    title: "Secure Branch Network",
+    subtitle: "Personal lab project, 2026. Built with AI assistance.",
+    summary: "A company network with a headquarters and two branches, built as code. If one Internet provider fails, the VPN moves to the other in about a second.",
+    problem: "Branches depend on their link to headquarters. A provider can also fail silently: the link stays up while traffic is lost, and default OSPF timers take up to 40 seconds to notice.",
+    contribution: "Built the lab with AI assistance: VLANs, OSPF routing, WireGuard tunnels, firewall policy, and automated tests that also measure failover.",
+    details: [
+      "Staff reach only the web service on the server, and guests reach only the Internet",
+      "Every push to GitHub rebuilds the network and tests it again",
+      "Runs in one Docker container, so hardware and providers are simulated",
+    ],
+    results: [
+      { value: "19 / 19", label: "Automated checks passed" },
+      { value: "0.8–1.0 s", label: "VPN failover with BFD" },
+      { value: "35–40 s", label: "Silent failure without BFD" },
+    ],
+    tags: ["FRRouting", "OSPF", "BFD", "VLAN", "WireGuard", "nftables", "Docker", "Python", "GitHub Actions"],
+    github: "https://github.com/ramzyathaya/secure-branch-network",
+  },
+  {
     slug: "payme-qris-audio",
     title: "PayMe QRIS Audio",
     subtitle: "Bachelor’s final project, 2025. Team of three.",

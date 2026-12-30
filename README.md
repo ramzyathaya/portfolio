@@ -19,7 +19,7 @@ npm run preview    # serves out/ locally
 | Skills | `src/data/skills.ts` |
 | Project cards, GitHub, paper and demo links | `src/data/projects.ts` |
 | Case study text | `src/app/projects/*/page.tsx` |
-| Case study figures | `src/data/ids.ts`, `src/data/payme.ts` |
+| Case study figures | `src/data/ids.ts`, `src/data/network.ts`, `src/data/payme.ts` |
 | Work experience | `src/data/experience.ts` |
 | Education, publication, paper and conference links | `src/data/education.ts` |
 | Colors and animations | `src/app/globals.css` |
