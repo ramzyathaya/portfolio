@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <CaseStudy slug={slug} visual={<PaymeScreens />}
       facts={[["Type", "Bachelor’s final project, 2025"], ["Team", "Three students"], ["My focus", "Payment verification, threat modeling, testing"], ["Users", "Small merchants in Indonesia"]]}>
-      <Part title="Overview">
+      <Part title="What PayMe does">
         <p>QRIS is Indonesia’s national standard for QR payments. PayMe helps small shops accept QRIS safely: the cashier enters an amount, the app shows a code for that sale only, and the phone announces in Indonesian when the payment has succeeded.</p>
         <p className="text-muted">We built it as a team of three. I designed the verification workflow, applied the threat model, validated the system through testing, and documented the risks and limitations.</p>
       </Part>

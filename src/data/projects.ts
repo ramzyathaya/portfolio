@@ -5,6 +5,7 @@ export type Project = {
   summary: string;
   problem: string;
   contribution: string;
+  /** Shown on the home page for the first project only. */
   details: string[];
   results: { value: string; label: string }[];
   tags: string[];
@@ -92,7 +93,7 @@ export const projects: Project[] = [
     ],
     results: [
       { value: "63 / 63", label: "Alpha-test scenarios passed" },
-      { value: "27 / 30", label: "Load tests with p95 under 1 s" },
+      { value: "27 / 30", label: "Load tests with p95 under 1\u00a0s" },
       { value: "30", label: "Beta-test respondents" },
     ],
     tags: ["Flutter", "Go", "Next.js", "PostgreSQL", "QRIS via Midtrans", "Text-to-speech", "STRIDE", "k6"],

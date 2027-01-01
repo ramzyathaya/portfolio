@@ -27,7 +27,8 @@ export function NetworkCanvas() {
 
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext("2d")!;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const still = () => reduced.matches || document.documentElement.dataset.motion === "off";
     let W = 0, H = 0, frame = 0, last = 0, visible = true;
     let traces: Trace[] = [], packets: Packet[] = [], colors = { line: "", accent: "", alert: "" };
 
@@ -92,17 +93,17 @@ export function NetworkCanvas() {
     };
     const run = () => {
       cancelAnimationFrame(frame);
-      if (still) paint(0);
+      if (still()) paint(0);
       else if (visible) { last = performance.now(); frame = requestAnimationFrame(tick); }
     };
 
     readColors();
     const resize = new ResizeObserver(() => { build(); run(); });
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
-    const theme = new MutationObserver(() => { readColors(); if (still) paint(0); });
+    const settings = new MutationObserver(() => { readColors(); run(); });
     resize.observe(canvas); seen.observe(canvas);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); seen.disconnect(); theme.disconnect(); };
+    settings.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-motion"] });
+    return () => { cancelAnimationFrame(frame); resize.disconnect(); seen.disconnect(); settings.disconnect(); };
   }, []);
 
   return <canvas ref={ref} aria-hidden="true" className="traces absolute inset-0 h-full w-full" />;

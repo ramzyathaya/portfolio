@@ -39,7 +39,7 @@ export const about = {
   paragraphs: [
     "I hold a Master’s degree in Electrical Engineering, specializing in Network Engineering and Cybersecurity, and a Bachelor’s degree in Computer Engineering, both from Telkom University.",
     "My research asks how an intrusion detection model can recognize attacks on IoT networks when only part of the training data is labeled. Before that, I worked in a team of three on a payment app that protects small merchants from fake proof of payment, where I focused on verification, threat modeling and testing.",
-    "Alongside research, I have supported networks, computers and users in IT support roles and in a university security laboratory. I want to build technology that is reliable, intelligent and secure, and to be clear about what it cannot do yet.",
+    "Alongside research, I have supported networks, computers and users in IT support roles and in a university security laboratory. I want the systems I build to be reliable and secure, and I try to be clear about what they cannot do yet.",
   ],
   rolesHeading: "Roles I am looking for",
   roles: ["Network Engineer", "AI / Machine Learning Engineer"],

@@ -10,25 +10,25 @@ export type SkillGroup = {
 /** Every entry is backed by the CV, the research paper or a project. */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "AI & Machine Learning",
+    title: "AI and machine learning",
     evidence: "Used in my master’s research. The final model was built in PyTorch.",
-    skills: ["Python", "PyTorch", "TensorFlow", "Deep Learning", "1D-CNN", "Semi-Supervised Learning", "Pseudo-Label Filtering", "Data Analysis", "Model Evaluation"],
+    skills: ["Python", "PyTorch", "TensorFlow", "Deep learning", "1D-CNN", "Semi-supervised learning", "Pseudo-label filtering", "Data analysis", "Model evaluation"],
   },
   {
     title: "Cybersecurity",
     evidence: "Used in research, PayMe and laboratory work",
-    skills: ["Network Traffic Analysis", "Intrusion Detection Systems (IDS)", "Attack Classification", "STRIDE Threat Modeling", "Security Documentation"],
+    skills: ["Network traffic analysis", "Intrusion detection systems (IDS)", "Attack classification", "STRIDE threat modeling", "Security documentation"],
     fundamentals: ["Security monitoring (SOC)", "Vulnerability assessment", "Hardening", "Firewalls", "Patch management"],
   },
   {
-    title: "Network Engineering",
+    title: "Network engineering",
     evidence: "Used in IT support and laboratory work",
-    skills: ["TCP/IP", "LAN/WAN", "IP Addressing", "Network Troubleshooting", "Network Performance Monitoring", "Preventive Maintenance"],
+    skills: ["TCP/IP", "LAN/WAN", "IP addressing", "Network troubleshooting", "Network performance monitoring", "Preventive maintenance"],
     fundamentals: ["Routing and switching"],
   },
   {
-    title: "Software & Tools",
+    title: "Software and tools",
     evidence: "Used in research and projects",
-    skills: ["Python", "Git / GitHub", "REST APIs", "k6 Load Testing", "Technical Documentation"],
+    skills: ["Python", "Git / GitHub", "REST APIs", "k6 load testing", "Technical documentation"],
   },
 ];

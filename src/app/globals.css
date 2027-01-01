@@ -12,6 +12,8 @@
   --solid: #2563eb;
   --alert: #ff6b6b;
   --chart: #4a80f0;
+  --ok: #34d399;
+  --edge: rgb(255 255 255 / 0.2);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -25,9 +27,12 @@
   --solid: #1d4ed8;
   --alert: #c81e1e;
   --chart: #1d4ed8;
+  --ok: #047857;
+  --edge: rgb(9 9 11 / 0.2);
 }
 
 @theme inline {
+  --color-ok: var(--ok);
   --color-bg: var(--bg);
   --color-panel: var(--panel);
   --color-solidpanel: var(--panel-solid);
@@ -45,7 +50,8 @@
   body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; }
   a, button { -webkit-tap-highlight-color: transparent; }
-  button { cursor: pointer; }
+  a[href], button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: var(--solid); color: #fff; }
 }
@@ -63,6 +69,8 @@
   .btn:hover { border-color: var(--accent); }
   .btn-main { background: var(--solid); border-color: transparent; color: #fff; }
   .btn-main:hover { background: #1e50c8; }
+  .btn:active, .icon-btn:active { transform: translateY(1px); }
+  .link:active { text-decoration: underline; color: var(--ink); }
   .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--muted); transition: color .2s, background-color .2s; }
   .icon-btn:hover { color: var(--ink); background: var(--panel); }
   .link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-weight: 500; color: var(--accent); text-underline-offset: 4px; }
@@ -72,15 +80,23 @@
   .dash { display: grid; gap: .5rem; }
   .dash li { display: flex; gap: .75rem; }
   .dash li::before { content: ""; flex: none; width: 1rem; height: 1px; margin-top: .75em; background: var(--accent); }
-  .scroll { overflow-x: auto; }
+  /* An edge shade shows that more content is off-screen. The covers scroll with the content and hide it at either end. */
+  .scroll {
+    overflow-x: auto;
+    background:
+      linear-gradient(90deg, var(--bg) 40%, transparent) 0 0 / 3rem 100% no-repeat local,
+      linear-gradient(-90deg, var(--bg) 40%, transparent) 100% 0 / 3rem 100% no-repeat local,
+      linear-gradient(90deg, var(--edge), transparent) 0 0 / 1rem 100% no-repeat scroll,
+      linear-gradient(-90deg, var(--edge), transparent) 100% 0 / 1rem 100% no-repeat scroll;
+  }
   .cutout { mask-image: linear-gradient(#000 78%, transparent 99%); }
 
   /* Keep the hero traces faint behind the text. */
   .traces { mask-image: linear-gradient(rgb(0 0 0 / .2) 46%, #000 68%); }
   @media (min-width: 1024px) { .traces { mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / .18) 12% 46%, #000 60%); } }
 
-  .rise { animation: rise .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--w, 0s); }
   .flow { stroke-dasharray: 5 95; animation: flow var(--d, 3.4s) linear infinite; animation-delay: var(--w, 0s); }
+  :root[data-motion="off"] .flow { animation-play-state: paused; }
 
   .data { width: 100%; border-collapse: collapse; text-align: left; }
   .data th { font-weight: 500; }
@@ -88,15 +104,13 @@
   .data tbody :is(td, th) { border-top: 1px solid var(--line); padding: .7rem 1rem .7rem 0; vertical-align: top; }
 }
 
-/* Scroll reveals need no JavaScript. Browsers without scroll-driven animations simply show the content. */
+/* The work timeline fills as it is read. Browsers without scroll-driven animations show it filled. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 260px); }
     .fill-line { transform-origin: top; animation: fill-line linear both; animation-timeline: view(); animation-range: cover 25% cover 65%; }
   }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 @keyframes fill-line { from { transform: scaleY(0); } }
 @keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
@@ -105,13 +119,13 @@
   :root:root {
     color-scheme: light;
     --bg: #fff; --panel: transparent; --panel-solid: #fff; --line: #d4d4d8; --ink: #09090b; --muted: #52525b;
-    --accent: #1d4ed8; --solid: #1d4ed8; --alert: #c81e1e; --chart: #1d4ed8;
+    --accent: #1d4ed8; --solid: #1d4ed8; --alert: #c81e1e; --chart: #1d4ed8; --ok: #047857;
   }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body > header, a[href="#main"], a[href="#content"], .no-print, canvas { display: none !important; }
   .section { padding-block: 28px; }
-  .scroll { overflow: visible; break-inside: avoid; }
+  .scroll { overflow: visible; background: none; break-inside: avoid; }
   .card, .data tr, figure, li { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }

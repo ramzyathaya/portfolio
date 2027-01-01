@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <CaseStudy slug={slug} visual={<TopologyDiagram />}
       facts={[["Type", "Personal lab project, 2026"], ["Scale", "Three sites, five routers, two providers"], ["Tools", "FRRouting, WireGuard, nftables, Docker"], ["Built with", "AI assistance (Claude Code)"]]}>
-      <Part title="Overview">
+      <Part title="What is in the lab">
         <p>The lab is a small company network: a headquarters with staff, server, guest and management VLANs, and two branches with staff and guest VLANs. Encrypted tunnels connect the branches to headquarters over two Internet providers.</p>
         <p className="text-muted">Everything runs in one Docker container, where each router, switch and computer is a Linux network namespace. VLAN tagging, OSPF, WireGuard, NAT and firewall rules are real. The hardware and Internet providers are simulated.</p>
         {github && <div><a className="btn btn-main" href={github}><GitHubIcon size={17} /> View the code on GitHub</a></div>}

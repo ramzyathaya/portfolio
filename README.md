@@ -25,6 +25,8 @@ npm run preview    # serves out/ locally
 | Colors and animations | `src/app/globals.css` |
 | CV | replace the PDF in `public/`, set under `cv` in `src/data/site.ts` |
 
+The first project in `projects.ts` gets the large card with its key details. The others use a shorter layout.
+Design choices and their reasons are in `DESIGN.md`.
 PayMe screenshots are in `public/projects/` and listed in `src/components/PaymeScreens.tsx`.
 NetSentry AI screenshots are in the same folder and listed in `src/components/NetSentryScreens.tsx`.
 GitHub, demo, paper and conference buttons appear once their links are filled in.

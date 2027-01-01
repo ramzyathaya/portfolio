@@ -1,10 +1,8 @@
-import { ArrowDown, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { highlights, site } from "@/data/site";
 import { asset } from "@/lib/asset";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { NetworkCanvas } from "./NetworkCanvas";
-
-const wait = (s: number) => ({ "--w": `${s}s` }) as React.CSSProperties;
 
 export function Hero() {
   return (
@@ -13,14 +11,14 @@ export function Hero() {
         <NetworkCanvas />
         <div className="wrap relative grid items-end gap-x-10 lg:min-h-[min(calc(100svh-11rem),660px)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
           <div className="self-center py-10 lg:py-14">
-            <p className="rise flex flex-wrap items-center gap-x-4 gap-y-1 text-lg">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-lg">
               <span className="font-semibold">{site.name}</span>
-              {site.availability.show && <span className="flex items-center gap-2 text-[15px] text-muted"><span className="size-2 rounded-full bg-[#34d399]" />{site.availability.label}</span>}
+              {site.availability.show && <span className="flex items-center gap-2 text-[15px] text-muted"><span aria-hidden="true" className="size-2 rounded-full bg-ok" />{site.availability.label}</span>}
             </p>
-            <h1 id="headline" className="rise mt-5 text-[clamp(2.3rem,5vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.042em]" style={wait(0.06)}>{site.headline}</h1>
-            <p className="rise mt-5 max-w-[37rem] text-lg leading-relaxed text-muted" style={wait(0.12)}>{site.intro}</p>
-            <div className="rise mt-7 flex flex-wrap items-center gap-3" style={wait(0.18)}>
-              <a href="#projects" className="btn btn-main">View projects <ArrowDown size={17} aria-hidden="true" /></a>
+            <h1 id="headline" className="mt-5 text-[clamp(2.3rem,5vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.042em]">{site.headline}</h1>
+            <p className="mt-5 max-w-[37rem] text-lg leading-relaxed text-muted">{site.intro}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn btn-main">View projects</a>
               <a href={asset(site.cv.file)} download className="btn">{site.cv.label} <Download size={17} aria-hidden="true" /></a>
               <span className="flex">
                 <a className="icon-btn" href={site.linkedin.href} aria-label="LinkedIn"><LinkedInIcon /></a>
