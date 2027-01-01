@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <CaseStudy slug={slug} visual={<NetSentryScreen name="overview" />}
       facts={[["Type", "Personal project, 2026"], ["Inputs", "Live capture, PCAP, CSV, demo data"], ["Tools", "FastAPI, React, scikit-learn, PostgreSQL, Redis"], ["Built with", "AI assistance (Claude Code)"]]}>
-      <Part title="Overview">
+      <Part title="What NetSentry does">
         <p>NetSentry AI turns network packets into flows, which are summaries of one conversation between two devices. A model scores each flow, and related suspicious flows become one alert that an analyst can investigate, comment on and close.</p>
         <p className="text-muted">It runs with one Docker Compose command. A built-in generator provides demo traffic, which is labeled as synthetic on every page.</p>
         {github && <div><a className="btn btn-main" href={github}><GitHubIcon size={17} /> View the code on GitHub</a></div>}

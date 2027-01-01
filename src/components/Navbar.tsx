@@ -1,8 +1,8 @@
 "use client";
-import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/data/site";
 import { asset } from "@/lib/asset";
+import { MotionToggle } from "./MotionToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -50,22 +50,22 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <a href={asset("/")} className="py-2 text-[17px] font-semibold tracking-tight">{site.name.split(" ").slice(0, 2).join(" ")}<span className="sr-only">, home</span></a>
+        <a href={asset("/")} className="py-2.5 text-[17px] font-semibold tracking-tight">{site.name.split(" ").slice(0, 2).join(" ")}<span className="sr-only">, home</span></a>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex">
             {nav.map(({ id, label }) => (
               <li key={id}>
                 <a href={asset(`/#${id}`)} aria-current={current(id)}
-                  className="block border-b-2 border-transparent px-3 py-2.5 text-[15px] text-muted transition-colors hover:text-ink aria-[current]:border-accent aria-[current]:text-ink">{label}</a>
+                  className="block border-b-2 border-transparent px-3 py-3 text-[15px] text-muted transition-colors hover:text-ink aria-[current]:border-accent aria-[current]:text-ink">{label}</a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center">
+          <MotionToggle />
           <ThemeToggle />
-          <button ref={menuButton} type="button" className="icon-btn md:hidden" aria-expanded={open} aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
-            {open ? <X size={21} /> : <Menu size={21} />}
+          <button ref={menuButton} type="button" className="icon-btn !w-14 font-medium !text-ink md:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>

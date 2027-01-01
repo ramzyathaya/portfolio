@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#09090b" };
 
-// Runs before first paint so a saved light theme does not flash dark.
-const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+// Runs before first paint so a saved light theme does not flash dark and paused animations stay paused.
+const themeScript = `try{const d=document.documentElement.dataset;if(localStorage.getItem("theme")==="light")d.theme="light";if(localStorage.getItem("motion")==="off")d.motion="off"}catch{}`;
 
 const person = {
   "@context": "https://schema.org",

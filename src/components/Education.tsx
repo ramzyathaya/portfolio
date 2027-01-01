@@ -1,15 +1,15 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { credentials, education, publication as p } from "@/data/education";
 import { site } from "@/data/site";
 import { asset } from "@/lib/asset";
 
-const block = "reveal grid gap-x-16 gap-y-5 border-t border-line py-8 first-of-type:border-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]";
+const block = "grid gap-x-16 gap-y-5 border-t border-line py-8 first-of-type:border-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]";
 
 export function Education() {
   return (
     <section id="education" className="section !pb-6">
       <div className="wrap">
-        <h2 className="h2 reveal mb-2">Education, research and credentials</h2>
+        <h2 className="h2 mb-2">Education, research and credentials</h2>
         <div className={block}>
           <h3 className="h3">Education</h3>
           <ul className="grid gap-6 sm:grid-cols-2">
@@ -31,7 +31,7 @@ export function Education() {
             <p className="small mt-3">{p.authors.map((a, i) => <span key={a}>{i > 0 && ", "}{a === site.name ? <strong className="font-semibold text-ink">{a}</strong> : a}</span>)}</p>
             <p className="mt-4 leading-relaxed text-muted">{p.abstract}</p>
             <div className="mt-4 flex flex-wrap gap-x-6">
-              <a className="link" href={asset("/projects/iot-intrusion-detection/")}>How the study works <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="link" href={asset("/projects/iot-intrusion-detection/")}>How the study works</a>
               {p.paperUrl && <a className="link" href={p.paperUrl}>Read the paper <ArrowUpRight size={17} aria-hidden="true" /></a>}
               {p.conferenceUrl && <a className="link" href={p.conferenceUrl}>Conference <ArrowUpRight size={17} aria-hidden="true" /></a>}
             </div>
