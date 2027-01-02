@@ -1,46 +1,16 @@
 export const site = {
   name: "Ramzy Athaya Muhammad",
-  headline: "I build machine learning that detects network attacks.",
+  headline: "I build networks and teach models to spot attacks.",
   intro:
-    "Electrical Engineering graduate specializing in Network Engineering and Cybersecurity. My research covers intrusion detection for IoT networks, and I have supported networks, computers and users in IT roles.",
+    "Master’s graduate in Electrical Engineering from Telkom University, looking for work as a Network Engineer or an AI / Machine Learning Engineer. First author of a paper accepted at IEEE ICONS-IoT 2026.",
   description:
-    "Portfolio of Ramzy Athaya Muhammad, Electrical Engineering graduate in network engineering and cybersecurity: IoT intrusion detection research, payment security and IT operations.",
+    "Portfolio of Ramzy Athaya Muhammad, looking for work in network and machine learning engineering: a branch network with fast failover, traffic monitoring, IoT intrusion detection research and payment security.",
   /** Public address of the site, with no trailing slash. Used for search and link previews. */
   url: "https://ramzyathaya.github.io/portfolio",
   location: "Depok, Indonesia",
-  /** Set show to false to hide the indicator, or change the label. */
-  availability: { show: true, label: "Open to new opportunities" },
   email: "mramzyathaya27@gmail.com",
-  linkedin: { label: "linkedin.com/in/ramzyathaya", href: "https://www.linkedin.com/in/ramzyathaya" },
-  github: { label: "github.com/ramzyathaya", href: "https://github.com/ramzyathaya" },
+  linkedin: "https://www.linkedin.com/in/ramzyathaya",
+  github: "https://github.com/ramzyathaya",
   /** Replace the file in /public to update your CV. */
-  cv: { label: "Download CV", file: "/Ramzy-Athaya-Muhammad-CV.pdf" },
-};
-
-/** Strip under the hero: what a recruiter should know first. */
-export const highlights = [
-  { label: "Master’s degree", value: "Electrical Engineering, Telkom University" },
-  { label: "Specialization", value: "Network Engineering and Cybersecurity" },
-  { label: "Research", value: "Paper accepted at IEEE ICONS-IoT 2026" },
-  { label: "Location", value: site.location },
-];
-
-export const nav = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Expertise" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Research" },
-  { id: "contact", label: "Contact" },
-];
-
-export const about = {
-  heading: "I work where machine learning meets the network",
-  paragraphs: [
-    "I hold a Master’s degree in Electrical Engineering, specializing in Network Engineering and Cybersecurity, and a Bachelor’s degree in Computer Engineering, both from Telkom University.",
-    "My research asks how an intrusion detection model can recognize attacks on IoT networks when only part of the training data is labeled. Before that, I worked in a team of three on a payment app that protects small merchants from fake proof of payment, where I focused on verification, threat modeling and testing.",
-    "Alongside research, I have supported networks, computers and users in IT support roles and in a university security laboratory. I want the systems I build to be reliable and secure, and I try to be clear about what they cannot do yet.",
-  ],
-  rolesHeading: "Roles I am looking for",
-  roles: ["Network Engineer", "AI / Machine Learning Engineer"],
+  cv: "/Ramzy-Athaya-Muhammad-CV.pdf",
 };

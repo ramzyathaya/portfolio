@@ -1,13 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { BackToTop } from "@/components/BackToTop";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
+import { Header } from "@/components/Header";
 import { site } from "@/data/site";
 import { asset } from "@/lib/asset";
 import "./globals.css";
 
-const title = `${site.name} | AI, Network Engineering and Cybersecurity`;
+const overpass = localFont({
+  src: [
+    { path: "../fonts/overpass-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/overpass-latin-600-normal.woff2", weight: "600" },
+    { path: "../fonts/overpass-latin-800-normal.woff2", weight: "800" },
+    { path: "../fonts/overpass-latin-900-normal.woff2", weight: "900" },
+  ],
+  variable: "--font-overpass",
+});
+
+const title = `${site.name} | Network and machine learning engineering`;
 const preview = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}. ${site.headline}` };
 
 export const metadata: Metadata = {
@@ -20,10 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: site.description, images: [preview.url] },
 };
 
-export const viewport: Viewport = { themeColor: "#09090b" };
-
-// Runs before first paint so a saved light theme does not flash dark and paused animations stay paused.
-const themeScript = `try{const d=document.documentElement.dataset;if(localStorage.getItem("theme")==="light")d.theme="light";if(localStorage.getItem("motion")==="off")d.motion="off"}catch{}`;
+export const viewport: Viewport = { themeColor: "#a9d3f5" };
 
 const person = {
   "@context": "https://schema.org",
@@ -34,22 +40,18 @@ const person = {
   description: site.intro,
   image: `${site.url}/og.png`,
   alumniOf: { "@type": "CollegeOrUniversity", name: "Telkom University" },
-  knowsAbout: ["Machine learning", "Intrusion detection", "Network engineering", "Cybersecurity", "Threat modeling"],
-  sameAs: [site.linkedin.href, site.github.href],
+  knowsAbout: ["Network engineering", "Machine learning", "Intrusion detection", "Cybersecurity", "Threat modeling"],
+  sameAs: [site.linkedin, site.github],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="antialiased">
-        <a href="#main" className="btn btn-main fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
-        <Navbar />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+    <html lang="en" className={overpass.variable}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <BackToTop />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>

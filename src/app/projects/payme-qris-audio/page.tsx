@@ -1,53 +1,53 @@
-import { CaseStudy, caseMetadata, Part, Steps } from "@/components/case/CaseStudy";
-import { LoadTestChart, SystemDiagram, ThreatTable } from "@/components/case/PaymeFigures";
-import { PaymeScreens } from "@/components/PaymeScreens";
+import { CaseStudy, caseMetadata, Part, Points, Steps } from "@/components/case/CaseStudy";
+import { LoadNumbers, Phones, SystemDiagram, ThreatTable } from "@/components/case/Figures";
+import { LoadEvidence } from "@/components/Evidence";
 
 const slug = "payme-qris-audio";
 export const metadata = caseMetadata(slug);
 
 export default function Page() {
   return (
-    <CaseStudy slug={slug} visual={<PaymeScreens />}
-      facts={[["Type", "Bachelor’s final project, 2025"], ["Team", "Three students"], ["My focus", "Payment verification, threat modeling, testing"], ["Users", "Small merchants in Indonesia"]]}>
-      <Part title="What PayMe does">
-        <p>QRIS is Indonesia’s national standard for QR payments. PayMe helps small shops accept QRIS safely: the cashier enters an amount, the app shows a code for that sale only, and the phone announces in Indonesian when the payment has succeeded.</p>
-        <p className="text-muted">We built it as a team of three. I designed the verification workflow, applied the threat model, validated the system through testing, and documented the risks and limitations.</p>
+    <CaseStudy slug={slug} facts={[["Type", "Bachelor’s final project, 2025"], ["Team", "Three students"], ["My part", "Payment verification, threat modeling, testing"], ["Made for", "Small merchants in Indonesia"]]}>
+      <Part title="A screenshot is not proof of payment">
+        <p>QRIS is Indonesia’s national standard for QR payments. Many shops use one printed code for every sale: the buyer types the amount and shows a success screen, which can be edited or faked. Checking the bank balance each time is too slow when the shop is busy.</p>
+        <p>With PayMe, the cashier enters the amount, the app shows a code for that sale only, and the phone announces in Indonesian when the payment has succeeded.</p>
+        <Phones />
       </Part>
-      <Part title="The problem: a screenshot is not proof">
-        <p>Many shops use one printed QR code for every sale. The buyer types the amount and shows a success screen, which can be edited or faked. Checking the bank balance for each sale is too slow during busy hours.</p>
-      </Part>
-      <Part title="System architecture">
-        <SystemDiagram />
-        <p className="text-muted">The cashier’s app never contacts the payment gateway or database directly. It goes through the API server, which holds the transaction status. The admin dashboard is a separate web app that uses the same database.</p>
-      </Part>
-      <Part title="Payment verification workflow">
+      <Part title="How a payment is verified">
         <Steps items={[
           ["The cashier enters the amount", "The app sends it to the server with the cashier’s signed session token (JWT)."],
-          ["The server requests a new QRIS code", "The amount is fixed in the code, and the transaction is stored as pending."],
-          ["The customer scans and pays", "The gateway reports the payment, and the server marks the transaction as successful."],
-          ["The app checks the status", "It asks the server about this transaction, not the customer’s phone."],
+          ["The server requests a new QRIS code", "The amount is fixed in the code, and the sale is stored as pending."],
+          ["The customer scans and pays", "The payment gateway reports the payment, and the server marks the sale as successful."],
+          ["The app checks the status", "It asks the server about this sale. The customer’s phone is not part of the check."],
           ["The phone says it out loud", "Text-to-speech says “uang masuk”, meaning “money received”, followed by the amount in rupiah."],
         ]} />
+        <SystemDiagram />
       </Part>
-      <Part title="Security considerations">
-        <p>I used STRIDE to look for ways each part of the system could be abused. These are the main threats and the mitigation the design specifies for each.</p>
+      <Part title="What could go wrong, and the answer to it">
+        <p>I used STRIDE to look for ways each part of the system could be abused.</p>
         <ThreatTable />
-        <p className="text-muted">This is a design-stage threat model from the project report, not an independent penetration test. Encrypted token storage and app code obfuscation were identified as further work.</p>
+        <p>This is a threat model from the design stage, not an independent penetration test. The report lists encrypted token storage and app code obfuscation as further work.</p>
       </Part>
-      <Part title="Testing and validation">
-        <ul className="dash">
-          <li>All 63 alpha-test scenarios passed</li>
-          <li>30 people took part in the beta-test questionnaire</li>
-          <li>The k6 load test was run 30 times, and 28 runs finished with no failed requests</li>
-          <li>The report describes a peak of 75 virtual users for run 30, against a server on the local machine. It does not record the peak for the other runs</li>
-        </ul>
-        <LoadTestChart />
-        <p>The load tests also found a limit. In run 22, 18.27% of requests failed and responses slowed sharply, so the system would need more capacity before handling heavy traffic.</p>
+      <Part title="Tested until it slowed down">
+        <p>All 63 alpha-test scenarios passed, and 30 people answered the beta-test questionnaire. We then ran the k6 load test 30 times.</p>
+        <LoadEvidence />
+        <LoadNumbers />
+        <p>In run 22, 18.27% of requests failed and responses slowed sharply. The system would need more capacity before handling heavy traffic.</p>
       </Part>
-      <Part title="Technologies used by the team">
-        <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {[["Mobile app", "Flutter, with flutter_tts for speech"], ["API server", "Go, REST, JWT, bcrypt"], ["Admin dashboard", "Next.js, TypeScript"], ["Data and payments", "PostgreSQL, Midtrans"], ["Threat modeling", "STRIDE, OWASP Threat Dragon"], ["Load testing", "Grafana k6"]].map(([k, v]) => <div key={k}><dt className="font-semibold">{k}</dt><dd className="text-muted">{v}</dd></div>)}
-        </dl>
+      <Part title="What the tests leave open">
+        <Points items={[
+          ["The test conditions are recorded for one run only.", "The report gives run 30 a peak of 75 virtual users, against a server on the local machine. It does not record the peak for the others."],
+          ["Nothing limits heavy traffic yet.", "Rate limiting and more capacity are the next step."],
+        ]} />
+      </Part>
+      <Part title="What the team built it with">
+        <Points items={[
+          ["Mobile app:", "Flutter, with flutter_tts for speech"],
+          ["API server:", "Go, REST, JWT and bcrypt"],
+          ["Admin dashboard:", "Next.js and TypeScript"],
+          ["Data and payments:", "PostgreSQL and Midtrans"],
+          ["Threat modeling and load testing:", "STRIDE, OWASP Threat Dragon and Grafana k6"],
+        ]} />
       </Part>
     </CaseStudy>
   );
