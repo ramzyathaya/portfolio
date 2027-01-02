@@ -6,7 +6,7 @@ export const site = {
   description:
     "Portfolio of Ramzy Athaya Muhammad, looking for work in network and machine learning engineering: a branch network with fast failover, traffic monitoring, IoT intrusion detection research and payment security.",
   /** Public address of the site, with no trailing slash. Used for search and link previews. */
-  url: "https://ramzyathaya.github.io/portfolio",
+  url: "https://ramzyathaya.com",
   location: "Depok, Indonesia",
   email: "mramzyathaya27@gmail.com",
   linkedin: "https://www.linkedin.com/in/ramzyathaya",

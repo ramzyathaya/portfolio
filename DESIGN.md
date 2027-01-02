@@ -21,6 +21,9 @@ Build a network, watch it, recognise an attack, protect the person paying. The f
 | Square corners, no shadows | Signs are flat plates. |
 | One fixed light theme | The light blue and navy pairing is the identity, and the pages are mostly reading. |
 | No icons | Links say what they do. |
+| Stop names as headings | The verb is the large line and the project name sits under it, the same way as on the map. There are no badges above titles. |
+| Heading left, text right | Case studies, smaller projects and education use this split on wide screens, like a sign beside the thing it names. Screenshots break out to the full width. |
+| Boxes only for charts | Text sits on the page. A filled board always holds a chart. |
 
 ## Evidence
 
@@ -34,4 +37,4 @@ Hover and focus changes only, plus the replay above. Nothing moves by itself.
 
 ## Copy
 
-First person, plain verbs, sentence case.
+First person, plain verbs, sentence case. Section headings name what the section holds. No slogans and no rhetorical questions.

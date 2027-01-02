@@ -40,15 +40,20 @@ export function CaseStudy({ slug, facts, children }: Props) {
   );
 }
 
-export function Part({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="wrap part"><h2>{title}</h2>{children}</section>;
+/** Heading beside the text. Anything in `across` takes the full width below. */
+export function Part({ title, across, children }: { title: string; across?: React.ReactNode; children: React.ReactNode }) {
+  return <section className="wrap split part"><h2>{title}</h2><div className="body">{children}</div>{across && <div className="across">{across}</div>}</section>;
 }
 
 export function Steps({ items }: { items: [string, string][] }) {
   return <ol className="steps">{items.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>;
 }
 
-/** A list of points, each with an optional bold lead. */
-export function Points({ items }: { items: (string | [string, string])[] }) {
-  return <ul className="plain">{items.map((i) => typeof i === "string" ? <li key={i}>{i}</li> : <li key={i[0]}><b>{i[0]}</b> {i[1]}</li>)}</ul>;
+export function Points({ items }: { items: string[] }) {
+  return <ul className="plain">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
+}
+
+/** Named points: the name, then what there is to say about it. */
+export function Terms({ items }: { items: [string, string][] }) {
+  return <dl className="terms">{items.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>;
 }

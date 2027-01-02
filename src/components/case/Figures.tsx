@@ -126,7 +126,12 @@ export function DatasetChart() {
 }
 
 export function Layers() {
-  return <ol className="layers">{layers.map(({ name, detail }) => <li key={name}><b>{name}</b>{detail}</li>)}</ol>;
+  return (
+    <table>
+      <Head cells={["Layer, in order", "Details"]} />
+      <tbody>{layers.map(({ name, detail }) => <tr key={name}><th scope="row">{name}</th><td>{detail}</td></tr>)}</tbody>
+    </table>
+  );
 }
 
 /** Dots, not bars, because the scale starts at 99.5%. */

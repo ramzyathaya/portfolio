@@ -34,6 +34,8 @@ GitHub, paper and certificate links appear once they are filled in.
 
 **GitHub Pages:** in the repository, open Settings > Pages and set Source to **GitHub Actions**.
 Every push to `main` then builds and publishes the site (`.github/workflows/deploy.yml`).
-If you rename the repository, change `NEXT_PUBLIC_BASE_PATH` in that file and `url` in `src/data/site.ts`.
+If you rename the repository, change `NEXT_PUBLIC_BASE_PATH` in that file.
 
-**Vercel or a custom domain:** import the repository, leave `NEXT_PUBLIC_BASE_PATH` unset and update `url` in `src/data/site.ts`.
+**ramzyathaya.com:** run `npm run build` with `NEXT_PUBLIC_BASE_PATH` unset and copy everything in `out/` to the root folder of the web server.
+
+The address in `src/data/site.ts` (`url`) tells search engines and link previews which copy is the main one.

@@ -32,8 +32,7 @@ export default function Home() {
         {projects.map((p) => (
           <article key={p.slug} id={p.slug} className={`stop ${evidence[p.slug].layout}`}>
             <div className="about">
-              <p className="plate">{p.stop}</p>
-              <h2>{p.title}</h2>
+              <h2><span className="verb">{p.stop}</span> {p.title}</h2>
               <p>{p.summary}</p>
               <p className="note">{p.note}</p>
               <p className="note"><b>Tools:</b> {p.tools.join(", ")}</p>
@@ -44,13 +43,11 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="others">
-        <div className="wrap">
-          <h2>Two smaller projects</h2>
-          <ul>
-            {otherProjects.map((o) => <li key={o.title}><h3>{o.title}</h3><p>{o.text}</p><p className="note">{o.period}</p></li>)}
-          </ul>
-        </div>
+      <section className="wrap split others">
+        <h2>Two smaller projects</h2>
+        <ul>
+          {otherProjects.map((o) => <li key={o.title}><h3>{o.title}</h3><p>{o.text}</p><p className="note">{o.period}</p></li>)}
+        </ul>
       </section>
 
       <section className="timetable" id="experience">
@@ -64,7 +61,6 @@ export default function Home() {
                   <h3>{r.role}</h3>
                   <p>{r.org}</p>
                   <ul>{r.points.map((t) => <li key={t}>{t}</li>)}</ul>
-                  <p className="note">{r.skills.join(", ")}</p>
                 </div>
               </li>
             ))}
@@ -72,19 +68,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="study" id="education">
-        <div className="wrap">
-          <h2>Education and research</h2>
+      <section className="wrap split study" id="education">
+        <h2>Education and research</h2>
+        <div>
           <article className="paper">
-            <p className="note">{publication.status}, {publication.venue}</p>
             <h3>{publication.title}</h3>
             <p>{publication.authors.join(", ")}</p>
-            {publication.paperUrl && <a className="more" href={publication.paperUrl}>Read the paper</a>}
+            <p>{publication.status}, {publication.venue}</p>
+            {publication.paperUrl
+              ? <a className="more" href={publication.paperUrl}>Read the paper</a>
+              : <a className="more" href={asset("/projects/iot-intrusion-detection/")}>See the method and results</a>}
           </article>
-          <ul>
-            {education.map((e) => <li key={e.degree}><h3>{e.degree}</h3><p>{e.school}</p><p className="note">{e.detail}</p><p className="note">{e.period}</p></li>)}
+          <ul className="rows">
+            {education.map((e) => <li key={e.degree}><div><h3>{e.degree}</h3><p>{e.school}</p><p className="note">{e.detail}</p></div><p>{e.period}</p></li>)}
             {credentials.map((c) => (
-              <li key={c.name}><h3>{c.name}</h3><p>{c.issuer}</p><p className="note">{c.note}</p>{c.url && <a className="more" href={c.url}>View certificate<span className="sr-only">: {c.name}</span></a>}</li>
+              <li key={c.name}>
+                <div><h3>{c.name}</h3><p>{c.issuer}</p>{c.url && <a className="more" href={c.url}>View certificate<span className="sr-only">: {c.name}</span></a>}</div>
+                <p>{c.note}</p>
+              </li>
             ))}
           </ul>
         </div>

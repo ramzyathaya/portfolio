@@ -5,8 +5,8 @@ export function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="wrap">
-        <h2>Hiring for a network or machine learning role?</h2>
-        <p>Email is the quickest way to reach me. I am based in {site.location}.</p>
+        <h2>Write to me about a network or machine learning job</h2>
+        <p>I am based in {site.location}.</p>
         <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
         <ul>
           <li><a href={site.linkedin}>LinkedIn</a></li>

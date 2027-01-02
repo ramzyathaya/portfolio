@@ -1,4 +1,4 @@
-export type Role = { role: string; org: string; period: string; points: string[]; skills: string[] };
+export type Role = { role: string; org: string; period: string; points: string[] };
 
 /** Job titles and dates match the CV in /public. Most recently finished first. */
 export const experience: Role[] = [
@@ -11,7 +11,6 @@ export const experience: Role[] = [
       "Guided students through practical sessions and fixed system and network problems as they came up.",
       "Prepared learning materials and network defense simulations with faculty, and documented technical procedures.",
     ],
-    skills: ["Security tools", "Network troubleshooting", "Technical documentation", "Teaching"],
   },
   {
     role: "IT Support / IT Technician Intern",
@@ -22,7 +21,6 @@ export const experience: Role[] = [
       "Supported user accounts, backups, software updates and information security procedures under IT staff supervision.",
       "Diagnosed endpoint, software and connectivity faults, and kept hardware and software asset records.",
     ],
-    skills: ["LAN/WAN", "User administration", "Backups", "Endpoint support", "Asset records"],
   },
   {
     role: "IT Support Technician Intern",
@@ -33,7 +31,6 @@ export const experience: Role[] = [
       "Diagnosed endpoint and software faults, and helped users with updates and technical issues.",
       "Carried out preventive maintenance and supported infrastructure documentation.",
     ],
-    skills: ["LAN/WAN", "Network monitoring", "Preventive maintenance", "User support"],
   },
 ];
 
@@ -43,6 +40,5 @@ export const organizations: Role[] = [
     org: "HMTK Computer Engineering, Telkom University",
     period: "Dec 2024 – Dec 2025",
     points: ["Coordinated logistics, vendors, budgets and team operations for apparel, merchandise and event branding programs."],
-    skills: ["Coordination", "Budget planning", "Vendor communication"],
   },
 ];
