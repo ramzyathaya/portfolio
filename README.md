@@ -1,6 +1,6 @@
 # Ramzy Athaya Muhammad: portfolio
 
-Next.js (App Router), TypeScript and Tailwind CSS. Animations use CSS and one small canvas, with no animation library. It builds to static files in `out/`.
+Next.js (App Router), TypeScript and plain CSS. It builds to static files in `out/`.
 
 ## Run it
 
@@ -15,21 +15,20 @@ npm run preview    # serves out/ locally
 
 | To change | Edit |
 | --- | --- |
-| Name, tagline, availability, email, links, About text | `src/data/site.ts` |
-| Skills | `src/data/skills.ts` |
-| Project cards, GitHub, paper and demo links | `src/data/projects.ts` |
+| Name, main sentence, introduction, email and links | `src/data/site.ts` |
+| Projects: order, summary, tools and GitHub link | `src/data/projects.ts` |
+| Charts on the home page | `src/components/Evidence.tsx` |
 | Case study text | `src/app/projects/*/page.tsx` |
 | Case study figures | `src/data/ids.ts`, `src/data/netsentry.ts`, `src/data/network.ts`, `src/data/payme.ts` |
 | Work experience | `src/data/experience.ts` |
 | Education, publication, paper and conference links | `src/data/education.ts` |
-| Colors and animations | `src/app/globals.css` |
+| Colors, type and layout | `src/app/globals.css` |
 | CV | replace the PDF in `public/`, set under `cv` in `src/data/site.ts` |
 
-The first project in `projects.ts` gets the large card with its key details. The others use a shorter layout.
+The order in `projects.ts` is the order of the route on every page.
 Design choices and their reasons are in `DESIGN.md`.
-PayMe screenshots are in `public/projects/` and listed in `src/components/PaymeScreens.tsx`.
-NetSentry AI screenshots are in the same folder and listed in `src/components/NetSentryScreens.tsx`.
-GitHub, demo, paper and conference buttons appear once their links are filled in.
+Screenshots are in `public/projects/` and listed in `src/components/case/Figures.tsx`.
+GitHub, paper and certificate links appear once they are filled in.
 
 ## Deploy
 
